@@ -19,9 +19,9 @@ export function SiteHeader() {
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {NAV_ITEMS.slice(1).map((item) => (
             <Link
-              key={item.hash}
-              to="/"
-              hash={item.hash}
+              key={item.label}
+              to={item.to}
+              {...(item.hash ? { hash: item.hash } : {})}
               className="rounded-md px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
             >
               {item.label}
@@ -51,10 +51,10 @@ export function BottomNav() {
     >
       <ul className="mx-auto grid max-w-lg grid-cols-6">
         {NAV_ITEMS.map((item) => (
-          <li key={item.hash} className="min-w-0">
+          <li key={item.label} className="min-w-0">
             <Link
-              to="/"
-              hash={item.hash}
+              to={item.to}
+              {...(item.hash ? { hash: item.hash } : {})}
               className="flex min-h-14 flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-[0.6875rem] font-semibold text-muted-foreground transition-colors hover:text-foreground"
             >
               <item.icon className="size-5 shrink-0" aria-hidden="true" />

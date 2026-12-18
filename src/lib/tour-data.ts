@@ -289,81 +289,37 @@ export const FEED: FeedPost[] = [
 ];
 
 export type RecruitmentRole = "player" | "director" | "facility";
-export type RecruitmentStatus = "New" | "Contacted" | "Confirmed";
 
-export type RecruitmentEntry = {
+/** Sign-up totals per tour region. Counts only: no names or contact details. */
+export type RegionSignups = { region: Region } & Record<RecruitmentRole, number>;
+
+/** What the public page may show about one sign-up. Email and notes are never part of it. */
+export type PublicSignup = {
   id: string;
-  name: string;
-  email: string;
-  location: string;
+  displayName: string;
+  city: string;
+  region: Region;
   roles: RecruitmentRole[];
-  status: RecruitmentStatus;
-  details: string[];
-  notes: string;
-  activity: string;
-  sample: boolean;
 };
 
-// Sample recruitment activity for the UI-only board. New entries last for this page session only.
-export const RECRUITMENT_ACTIVITY: RecruitmentEntry[] = [
-  {
-    id: "recruit-1",
-    name: "Maya Chen",
-    email: "maya.chen@example.com",
-    location: "Phoenix, AZ",
-    roles: ["director", "player"],
-    status: "New",
-    details: ["Player · 4.5+", "Director · Directed local events"],
-    notes: "Available for Southwest events and happy to both direct and play.",
-    activity: "Added today",
-    sample: true,
-  },
-  {
-    id: "recruit-2",
-    name: "Sunset Paddle Club",
-    email: "events@example.com",
-    location: "Mesa, AZ",
-    roles: ["facility"],
-    status: "Contacted",
-    details: ["8 dedicated courts · evening lights"],
-    notes: "Weekend court blocks available from February.",
-    activity: "Call scheduled for Friday",
-    sample: true,
-  },
-  {
-    id: "recruit-3",
-    name: "Derek Ruiz",
-    email: "derek.ruiz@example.com",
-    location: "Tucson, AZ",
-    roles: ["player"],
-    status: "Confirmed",
-    details: ["Player · 4.0–4.5"],
-    notes: "Interested in regional events across the Southwest.",
-    activity: "Confirmed yesterday",
-    sample: true,
-  },
-  {
-    id: "recruit-4",
-    name: "Northside Recreation Center",
-    email: "northside@example.com",
-    location: "Plano, TX",
-    roles: ["facility"],
-    status: "New",
-    details: ["6 indoor courts · Sunday availability"],
-    notes: "Asked for a tournament operations checklist.",
-    activity: "Added Dec 16",
-    sample: true,
-  },
-  {
-    id: "recruit-5",
-    name: "Alana Brooks",
-    email: "alana.brooks@example.com",
-    location: "Atlanta, GA",
-    roles: ["director"],
-    status: "Contacted",
-    details: ["Director · Assisted at regional events"],
-    notes: "Experience with tournament desk and draw management.",
-    activity: "Follow-up sent Dec 15",
-    sample: true,
-  },
+// Sample sign-up numbers for the UI-only build.
+export const SIGNUP_COUNTS: RegionSignups[] = [
+  { region: "SoCal", player: 86, director: 7, facility: 5 },
+  { region: "Texas", player: 74, director: 9, facility: 6 },
+  { region: "Florida", player: 61, director: 5, facility: 4 },
+  { region: "Great Lakes", player: 43, director: 4, facility: 3 },
+  { region: "Mid-Atlantic", player: 38, director: 6, facility: 2 },
+  { region: "Pacific Northwest", player: 29, director: 3, facility: 2 },
+  { region: "New England", player: 22, director: 2, facility: 1 },
+  { region: "Plains", player: 17, director: 1, facility: 2 },
+];
+
+// Sample recent sign-ups, already reduced to what the public page shows.
+export const RECENT_SIGNUPS: PublicSignup[] = [
+  { id: "signup-1", displayName: "Maya C.", city: "San Diego, CA", region: "SoCal", roles: ["player", "director"] },
+  { id: "signup-2", displayName: "Sunset Paddle Club", city: "Austin, TX", region: "Texas", roles: ["facility"] },
+  { id: "signup-3", displayName: "Derek R.", city: "Tampa, FL", region: "Florida", roles: ["player"] },
+  { id: "signup-4", displayName: "Northside Recreation Center", city: "Plano, TX", region: "Texas", roles: ["facility"] },
+  { id: "signup-5", displayName: "Alana B.", city: "Baltimore, MD", region: "Mid-Atlantic", roles: ["director"] },
+  { id: "signup-6", displayName: "Tom W.", city: "Chicago, IL", region: "Great Lakes", roles: ["player"] },
 ];
