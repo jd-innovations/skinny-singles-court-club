@@ -1,11 +1,36 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, MapPin, Pause, Play } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 import heroImage from "@/assets/hero.asset.json";
+import heroLoop from "@/assets/hero-loop.mp4.asset.json";
 import { EVENTS } from "@/lib/tour-data";
 
 export function Hero() {
   const next = EVENTS[0];
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  // Start the loop only for visitors who have not asked their device for reduced motion.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    video.muted = true;
+    video.play().catch(() => {
+      // Autoplay blocked (e.g. low power mode): the still photo stays and the button can start it.
+    });
+  }, []);
+
+  function togglePlayback() {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.muted = true;
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }
 
   return (
     <section id="top" className="relative isolate overflow-hidden bg-hero text-hero-foreground">
@@ -18,7 +43,35 @@ export function Hero() {
         decoding="async"
         className="absolute inset-0 -z-10 size-full object-cover object-[72%_center]"
       />
+      {/* The photo above is the first paint; the loop fades in over it once it plays. */}
+      <video
+        ref={videoRef}
+        src={heroLoop.url}
+        poster={heroImage.url}
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-hidden="true"
+        tabIndex={-1}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        className="absolute inset-0 -z-10 size-full object-cover object-[72%_center]"
+      />
       <div className="absolute inset-0 -z-10 bg-linear-to-t from-hero via-hero/70 to-hero/10 md:bg-linear-to-r md:from-hero md:via-hero/75 md:to-transparent" />
+
+      <button
+        type="button"
+        onClick={togglePlayback}
+        aria-label={playing ? "Pause background video" : "Play background video"}
+        className="absolute right-4 top-4 z-10 inline-flex size-10 items-center justify-center rounded-full border border-hero-foreground/30 bg-hero/60 text-hero-foreground backdrop-blur-sm transition-colors hover:bg-hero focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ball"
+      >
+        {playing ? (
+          <Pause className="size-4" aria-hidden="true" />
+        ) : (
+          <Play className="size-4" aria-hidden="true" />
+        )}
+      </button>
 
       <div className="mx-auto flex min-h-[34rem] max-w-6xl flex-col justify-end px-4 pb-8 pt-40 md:min-h-[38rem] md:justify-center md:py-20">
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-ball">2027 season</p>
