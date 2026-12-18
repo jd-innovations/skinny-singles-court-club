@@ -18,7 +18,7 @@ export function Events() {
               <span className="text-xs font-bold uppercase tracking-widest text-brand">
                 {event.month}
               </span>
-              <span className="whitespace-nowrap font-display text-xl font-black leading-tight">
+              <span className="whitespace-nowrap font-mono text-lg font-bold leading-tight">
                 {event.days}
               </span>
               <span className="text-[0.6875rem] text-hero-muted">{event.year}</span>
@@ -26,7 +26,7 @@ export function Events() {
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <LevelBadge level={event.level} />
-                <span className="text-xs font-semibold text-muted-foreground">
+                <span className="font-mono text-xs font-medium text-muted-foreground">
                   {event.points} pts
                 </span>
                 <span
@@ -39,7 +39,7 @@ export function Events() {
                   {event.status}
                 </span>
               </div>
-              <h3 className="mt-1.5 text-xl font-black leading-tight">{event.name}</h3>
+              <h3 className="mt-1.5 text-2xl leading-none tracking-wide">{event.name}</h3>
               <p className="mt-0.5 flex items-start gap-1 text-sm text-muted-foreground">
                 <MapPin className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
                 <span className="min-w-0">

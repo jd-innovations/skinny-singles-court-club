@@ -117,7 +117,7 @@ export function Leaderboard() {
             <div className="flex flex-col items-center gap-0.5">
               <span
                 className={cn(
-                  "flex size-8 items-center justify-center rounded-full font-display text-lg font-black tabular-nums",
+                  "flex size-8 items-center justify-center rounded-full font-display text-xl tabular-nums",
                   MEDALS[player.rank - 1] ?? "bg-muted",
                   player.rank <= 3 ? "text-brand-foreground" : "text-foreground",
                 )}
@@ -133,10 +133,10 @@ export function Leaderboard() {
               </p>
             </div>
             <div className="shrink-0 text-right">
-              <p className="font-display text-2xl font-black tabular-nums leading-none">
+              <p className="font-mono text-xl font-bold tabular-nums leading-none">
                 {player.points.toLocaleString("en-US")}
               </p>
-              <p className="mt-0.5 text-xs tabular-nums text-muted-foreground">
+              <p className="mt-1 font-mono text-xs tabular-nums text-muted-foreground">
                 {player.wins}–{player.losses} W–L
               </p>
             </div>

@@ -77,7 +77,7 @@ export function Hero() {
         <p className="inline-flex w-fit items-center rounded-full border-2 border-brand px-3 py-1 text-sm font-bold text-brand">
           2027 Season
         </p>
-        <h1 className="mt-4 max-w-3xl text-5xl font-black sm:text-6xl md:text-7xl">
+        <h1 className="mt-4 max-w-3xl text-7xl sm:text-8xl md:text-9xl">
           Half the court.
           <br />
           <span className="text-brand">All the pressure.</span>

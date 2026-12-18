@@ -80,7 +80,8 @@
   --color-silver: var(--silver);
   --color-bronze: var(--bronze);
   --color-up: var(--up);
-  --font-display: "Fraunces", "Cooper Black", Georgia, serif;
+  --font-display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -204,15 +205,17 @@ html[data-font-size="xl"] {
   h3,
   .font-display {
     font-family: var(--font-display);
-    /* Fraunces "soft" axis: rounded, Cooper-style letterforms */
-    font-variation-settings: "SOFT" 100;
+    /* Bebas Neue ships one weight: never fake a bold */
+    font-weight: 400;
+    font-synthesis: none;
+    text-transform: uppercase;
   }
 
   h1,
   h2,
   h3 {
-    letter-spacing: -0.015em;
-    line-height: 1.02;
+    letter-spacing: 0.02em;
+    line-height: 0.95;
   }
 }
 

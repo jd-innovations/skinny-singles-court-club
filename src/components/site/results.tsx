@@ -9,7 +9,7 @@ function FinalistRow({ player, won }: { player: Finalist; won: boolean }) {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-1.5">
       <div className="flex min-w-0 items-center gap-2">
-        <span className="w-4 shrink-0 text-center text-xs tabular-nums text-muted-foreground">
+        <span className="w-4 shrink-0 text-center font-mono text-xs tabular-nums text-muted-foreground">
           {player.seed}
         </span>
         <span className={cn("truncate", won ? "font-bold" : "text-muted-foreground")}>
@@ -24,7 +24,7 @@ function FinalistRow({ player, won }: { player: Finalist; won: boolean }) {
           <span
             key={i}
             className={cn(
-              "flex h-7 w-7 items-center justify-center rounded-sm text-sm font-bold tabular-nums",
+              "flex h-7 w-7 items-center justify-center rounded-sm font-mono text-sm font-bold tabular-nums",
               won ? "bg-brand text-brand-foreground" : "bg-muted text-muted-foreground",
             )}
           >
@@ -65,7 +65,7 @@ export function Results() {
           >
             <header className="border-b-2 border-ink bg-secondary px-4 py-3">
               <div className="flex items-start justify-between gap-2">
-                <h3 className="min-w-0 text-xl font-black leading-tight">{tournament.name}</h3>
+                <h3 className="min-w-0 text-2xl leading-none tracking-wide">{tournament.name}</h3>
                 <LevelBadge level={tournament.level} />
               </div>
               <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">

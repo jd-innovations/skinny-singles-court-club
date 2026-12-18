@@ -17,7 +17,7 @@ export function Section({
     <section id={id} aria-labelledby={`${id}-title`} className="mx-auto max-w-6xl px-4 py-10 md:py-14">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <h2 id={`${id}-title`} className="text-4xl font-black md:text-5xl">
+          <h2 id={`${id}-title`} className="text-5xl md:text-6xl">
             {title}
           </h2>
           <div className="mt-3 flex items-center gap-3">
