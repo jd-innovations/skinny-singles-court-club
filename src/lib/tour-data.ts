@@ -287,3 +287,83 @@ export const FEED: FeedPost[] = [
     replies: 7,
   },
 ];
+
+export type RecruitmentRole = "player" | "director" | "facility";
+export type RecruitmentStatus = "New" | "Contacted" | "Confirmed";
+
+export type RecruitmentEntry = {
+  id: string;
+  name: string;
+  email: string;
+  location: string;
+  roles: RecruitmentRole[];
+  status: RecruitmentStatus;
+  details: string[];
+  notes: string;
+  activity: string;
+  sample: boolean;
+};
+
+// Sample recruitment activity for the UI-only board. New entries last for this page session only.
+export const RECRUITMENT_ACTIVITY: RecruitmentEntry[] = [
+  {
+    id: "recruit-1",
+    name: "Maya Chen",
+    email: "maya.chen@example.com",
+    location: "Phoenix, AZ",
+    roles: ["director", "player"],
+    status: "New",
+    details: ["Player · 4.5+", "Director · Directed local events"],
+    notes: "Available for Southwest events and happy to both direct and play.",
+    activity: "Added today",
+    sample: true,
+  },
+  {
+    id: "recruit-2",
+    name: "Sunset Paddle Club",
+    email: "events@example.com",
+    location: "Mesa, AZ",
+    roles: ["facility"],
+    status: "Contacted",
+    details: ["8 dedicated courts · evening lights"],
+    notes: "Weekend court blocks available from February.",
+    activity: "Call scheduled for Friday",
+    sample: true,
+  },
+  {
+    id: "recruit-3",
+    name: "Derek Ruiz",
+    email: "derek.ruiz@example.com",
+    location: "Tucson, AZ",
+    roles: ["player"],
+    status: "Confirmed",
+    details: ["Player · 4.0–4.5"],
+    notes: "Interested in regional events across the Southwest.",
+    activity: "Confirmed yesterday",
+    sample: true,
+  },
+  {
+    id: "recruit-4",
+    name: "Northside Recreation Center",
+    email: "northside@example.com",
+    location: "Plano, TX",
+    roles: ["facility"],
+    status: "New",
+    details: ["6 indoor courts · Sunday availability"],
+    notes: "Asked for a tournament operations checklist.",
+    activity: "Added Dec 16",
+    sample: true,
+  },
+  {
+    id: "recruit-5",
+    name: "Alana Brooks",
+    email: "alana.brooks@example.com",
+    location: "Atlanta, GA",
+    roles: ["director"],
+    status: "Contacted",
+    details: ["Director · Assisted at regional events"],
+    notes: "Experience with tournament desk and draw management.",
+    activity: "Follow-up sent Dec 15",
+    sample: true,
+  },
+];

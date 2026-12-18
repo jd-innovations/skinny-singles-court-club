@@ -4,11 +4,12 @@ import { Events } from "@/components/site/events";
 import { Feed } from "@/components/site/feed";
 import { Hero } from "@/components/site/hero";
 import { Leaderboard } from "@/components/site/leaderboard";
+import { Recruitment } from "@/components/site/recruitment";
 import { Results } from "@/components/site/results";
 
 const TITLE = "Skinny Singles Pickleball Tour — Results, Rankings & Events";
 const DESCRIPTION =
-  "Tournament results, regional, sectional and national leaderboards, the player feed and sign-ups for every Skinny Singles Pickleball Tour event.";
+  "Tournament results, regional, sectional and national leaderboards, the player feed, event sign-ups and recruitment for players, directors and host facilities.";
 
 // No og:image here: the hero is a bundled asset with a relative URL, so hosting supplies the preview.
 export const Route = createFileRoute("/")({
@@ -33,6 +34,7 @@ function Index() {
       <Leaderboard />
       <Feed />
       <Events />
+      <Recruitment />
     </>
   );
 }

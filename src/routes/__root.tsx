@@ -85,10 +85,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Skinny Singles Pickleball Tour" },
-      { name: "description", content: "Results, rankings, player feed and event sign-ups for the Skinny Singles Pickleball Tour." },
+      {
+        name: "description",
+        content:
+          "Results, rankings, player feed and event sign-ups for the Skinny Singles Pickleball Tour.",
+      },
       { name: "author", content: "Skinny Singles Pickleball Tour" },
       { property: "og:title", content: "Skinny Singles Pickleball Tour" },
-      { property: "og:description", content: "Results, rankings, player feed and event sign-ups for the Skinny Singles Pickleball Tour." },
+      {
+        property: "og:description",
+        content:
+          "Results, rankings, player feed and event sign-ups for the Skinny Singles Pickleball Tour.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -135,7 +143,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <PreferencesProvider>
-        <div className="flex min-h-screen flex-col pb-16 md:pb-0">
+        <div className="flex min-h-screen flex-col pb-16 lg:pb-0">
           <SiteHeader />
           <main className="flex-1">
             <Outlet />

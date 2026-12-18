@@ -8,10 +8,15 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b-2 border-ink bg-background">
       <div className="mx-auto grid h-16 max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 md:flex md:justify-between">
-        <Link to="/" hash="top" aria-label="Skinny Singles Pickleball Tour home" className="min-w-0">
+        <Link
+          to="/"
+          hash="top"
+          aria-label="Skinny Singles Pickleball Tour home"
+          className="min-w-0"
+        >
           <Logo />
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {NAV_ITEMS.slice(1).map((item) => (
             <Link
               key={item.hash}
@@ -42,9 +47,9 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Sections"
-      className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink bg-background pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink bg-background pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
-      <ul className="mx-auto grid max-w-md grid-cols-5">
+      <ul className="mx-auto grid max-w-lg grid-cols-6">
         {NAV_ITEMS.map((item) => (
           <li key={item.hash} className="min-w-0">
             <Link
