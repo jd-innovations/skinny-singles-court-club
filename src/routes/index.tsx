@@ -1,23 +1,38 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { Events } from "@/components/site/events";
+import { Feed } from "@/components/site/feed";
+import { Hero } from "@/components/site/hero";
+import { Leaderboard } from "@/components/site/leaderboard";
+import { Results } from "@/components/site/results";
+
+const TITLE = "Skinny Singles Pickleball Tour — Results, Rankings & Events";
+const DESCRIPTION =
+  "Tournament results, regional, sectional and national leaderboards, the player feed and sign-ups for every Skinny Singles Pickleball Tour event.";
+
+// No og:image here: the hero is a bundled asset with a relative URL, so hosting supplies the preview.
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Hero />
+      <Results />
+      <Leaderboard />
+      <Feed />
+      <Events />
+    </>
   );
 }

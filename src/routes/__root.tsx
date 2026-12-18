@@ -12,6 +12,9 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { BottomNav, SiteFooter, SiteHeader } from "../components/site/site-header";
+import { PreferencesProvider } from "../hooks/use-preferences";
+import { PREFERENCES_SCRIPT } from "../lib/preferences";
 
 function NotFoundComponent() {
   return (
@@ -81,21 +84,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Skinny Singles Pickleball Tour" },
+      { name: "description", content: "Results, rankings, player feed and event sign-ups for the Skinny Singles Pickleball Tour." },
+      { name: "author", content: "Skinny Singles Pickleball Tour" },
+      { property: "og:title", content: "Skinny Singles Pickleball Tour" },
+      { property: "og:description", content: "Results, rankings, player feed and event sign-ups for the Skinny Singles Pickleball Tour." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -106,8 +114,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    // The script below sets the theme class and text size before paint, so the server markup differs.
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: PREFERENCES_SCRIPT }} />
         <HeadContent />
       </head>
       <body>
@@ -124,7 +134,16 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <PreferencesProvider>
+        <div className="flex min-h-screen flex-col pb-16 md:pb-0">
+          <SiteHeader />
+          <main className="flex-1">
+            <Outlet />
+          </main>
+          <SiteFooter />
+        </div>
+        <BottomNav />
+      </PreferencesProvider>
     </QueryClientProvider>
   );
 }

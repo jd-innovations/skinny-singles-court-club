@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- UI only: sample content lives in `src/lib/tour-data.ts`; no back end until the user asks. Why: user's explicit scope.
+- Page sections live in `src/components/site/`; shared header, bottom nav and footer wrap `<Outlet />` in `__root.tsx`. Why: one place per section.
+- Size everything in rem (no px font sizes or px widths for text containers). Why: the text-size setting scales the root font size.
+- Theme and text size are applied by `PREFERENCES_SCRIPT` in `<head>` and `usePreferences`; add colors only as tokens in `src/styles.css` with light and dark values. Why: all three themes must stay in sync.
