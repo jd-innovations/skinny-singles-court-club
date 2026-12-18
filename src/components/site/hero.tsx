@@ -2,8 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin, Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import heroImage from "@/assets/hero.asset.json";
-import heroLoop from "@/assets/hero-loop.mp4.asset.json";
+import heroImage from "@/assets/hero-retro.jpg.asset.json";
+import heroLoop from "@/assets/hero-retro-loop.mp4.asset.json";
 import { EVENTS } from "@/lib/tour-data";
 
 export function Hero() {
@@ -36,7 +36,7 @@ export function Hero() {
     <section id="top" className="relative isolate overflow-hidden bg-hero text-hero-foreground">
       <img
         src={heroImage.url}
-        alt="A player lunges for a low ball on a floodlit pickleball court at night"
+        alt="A player in a striped polo and headband lunges for a low orange ball on a sunlit clay-colored court"
         width={1792}
         height={1008}
         fetchPriority="high"
@@ -64,7 +64,7 @@ export function Hero() {
         type="button"
         onClick={togglePlayback}
         aria-label={playing ? "Pause background video" : "Play background video"}
-        className="absolute right-4 top-4 z-10 inline-flex size-10 items-center justify-center rounded-full border border-hero-foreground/30 bg-hero/60 text-hero-foreground backdrop-blur-sm transition-colors hover:bg-hero focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ball"
+        className="absolute right-4 top-4 z-10 inline-flex size-10 items-center justify-center rounded-full border border-hero-foreground/30 bg-hero/70 text-hero-foreground transition-colors hover:bg-hero focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
       >
         {playing ? (
           <Pause className="size-4" aria-hidden="true" />
@@ -74,11 +74,13 @@ export function Hero() {
       </button>
 
       <div className="mx-auto flex min-h-[34rem] max-w-6xl flex-col justify-end px-4 pb-8 pt-40 md:min-h-[38rem] md:justify-center md:py-20">
-        <p className="text-xs font-bold uppercase tracking-[0.25em] text-ball">2027 season</p>
-        <h1 className="mt-2 max-w-xl text-6xl font-black sm:text-7xl md:text-8xl">
+        <p className="inline-flex w-fit items-center rounded-full border-2 border-brand px-3 py-1 text-sm font-bold text-brand">
+          2027 Season
+        </p>
+        <h1 className="mt-4 max-w-3xl text-5xl font-black sm:text-6xl md:text-7xl">
           Half the court.
           <br />
-          <span className="text-ball">All the pressure.</span>
+          <span className="text-brand">All the pressure.</span>
         </h1>
         <p className="mt-4 max-w-md text-base text-hero-muted">
           The home of skinny singles: results, rankings, the player feed and sign-ups for every
@@ -89,7 +91,7 @@ export function Hero() {
           <Link
             to="/"
             hash="events"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-ball px-6 text-base font-bold text-ball-foreground transition-opacity hover:opacity-90"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 text-base font-bold text-brand-foreground transition-opacity hover:opacity-90"
           >
             Find an event
             <ArrowRight className="size-4" aria-hidden="true" />
@@ -97,7 +99,7 @@ export function Hero() {
           <Link
             to="/"
             hash="rankings"
-            className="inline-flex min-h-12 items-center justify-center rounded-md border border-hero-foreground/40 px-6 text-base font-bold transition-colors hover:bg-hero-foreground/10"
+            className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-hero-foreground/60 px-6 text-base font-bold transition-colors hover:bg-hero-foreground/10"
           >
             See the rankings
           </Link>
@@ -108,9 +110,9 @@ export function Hero() {
             href={next.registerUrl}
             target="_blank"
             rel="noreferrer"
-            className="mt-8 grid max-w-xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-lg border border-hero-foreground/20 bg-hero/70 p-3 backdrop-blur-sm transition-colors hover:border-ball"
+            className="mt-8 grid max-w-xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border-2 border-hero-foreground/40 bg-hero/85 p-3 transition-colors hover:border-brand"
           >
-            <span className="rounded-sm bg-ball px-2 py-1 text-[0.6875rem] font-bold uppercase tracking-wider text-ball-foreground">
+            <span className="rounded-full bg-brand px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-wider text-brand-foreground">
               Next up
             </span>
             <span className="min-w-0">
@@ -122,10 +124,11 @@ export function Hero() {
                 </span>
               </span>
             </span>
-            <ArrowRight className="size-5 shrink-0 text-ball" aria-hidden="true" />
+            <ArrowRight className="size-5 shrink-0 text-brand" aria-hidden="true" />
           </a>
         ) : null}
       </div>
+      <div className="retro-stripes h-4" aria-hidden="true" />
     </section>
   );
 }

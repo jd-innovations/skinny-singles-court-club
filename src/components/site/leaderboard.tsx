@@ -93,7 +93,7 @@ export function Leaderboard() {
             options={SECTION_NAMES.map((s) => ({ value: s, label: s }))}
             value={section}
             onChange={setSection}
-            className="bg-transparent p-0"
+            className="border-0 bg-transparent p-0"
           />
         ) : null}
         {level === "regional" ? (
@@ -103,12 +103,12 @@ export function Leaderboard() {
             options={REGION_NAMES.map((r) => ({ value: r, label: r }))}
             value={region}
             onChange={setRegion}
-            className="bg-transparent p-0"
+            className="border-0 bg-transparent p-0"
           />
         ) : null}
       </div>
 
-      <ol className="mt-4 overflow-hidden rounded-lg border border-border bg-card text-card-foreground">
+      <ol className="mt-4 overflow-hidden rounded-xl border-2 border-ink bg-card shadow-hard text-card-foreground">
         {rows.map((player) => (
           <li
             key={player.id}
@@ -117,9 +117,9 @@ export function Leaderboard() {
             <div className="flex flex-col items-center gap-0.5">
               <span
                 className={cn(
-                  "flex size-8 items-center justify-center rounded-full font-display text-lg font-extrabold tabular-nums",
+                  "flex size-8 items-center justify-center rounded-full font-display text-lg font-black tabular-nums",
                   MEDALS[player.rank - 1] ?? "bg-muted",
-                  player.rank <= 3 ? "text-ball-foreground" : "text-foreground",
+                  player.rank <= 3 ? "text-brand-foreground" : "text-foreground",
                 )}
               >
                 {player.rank}
@@ -133,7 +133,7 @@ export function Leaderboard() {
               </p>
             </div>
             <div className="shrink-0 text-right">
-              <p className="font-display text-2xl font-extrabold tabular-nums leading-none">
+              <p className="font-display text-2xl font-black tabular-nums leading-none">
                 {player.points.toLocaleString("en-US")}
               </p>
               <p className="mt-0.5 text-xs tabular-nums text-muted-foreground">

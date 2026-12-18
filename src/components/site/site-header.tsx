@@ -6,7 +6,7 @@ import { NAV_ITEMS } from "./nav";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b-2 border-ink bg-background">
       <div className="mx-auto grid h-16 max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 md:flex md:justify-between">
         <Link to="/" hash="top" aria-label="Skinny Singles Pickleball Tour home" className="min-w-0">
           <Logo />
@@ -27,7 +27,7 @@ export function SiteHeader() {
           <Link
             to="/"
             hash="events"
-            className="hidden h-10 items-center rounded-md bg-ball px-4 text-sm font-bold text-ball-foreground transition-opacity hover:opacity-90 md:inline-flex"
+            className="hidden h-10 items-center rounded-full border-2 border-ink bg-brand px-4 text-sm font-bold text-brand-foreground transition-opacity hover:opacity-90 md:inline-flex"
           >
             Register
           </Link>
@@ -42,7 +42,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Sections"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink bg-background pb-[env(safe-area-inset-bottom)] md:hidden"
     >
       <ul className="mx-auto grid max-w-md grid-cols-5">
         {NAV_ITEMS.map((item) => (
@@ -64,7 +64,8 @@ export function BottomNav() {
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border">
+    <footer>
+      <div className="retro-stripes h-4" aria-hidden="true" />
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <Logo className="text-foreground" />
         <p>Half the court. All the pressure.</p>

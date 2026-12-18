@@ -94,7 +94,7 @@ export function Feed() {
 
   return (
     <Section id="feed" eyebrow="Player talk" title="The feed">
-      <div className="mx-auto max-w-2xl overflow-hidden rounded-lg border border-border bg-card text-card-foreground md:mx-0">
+      <div className="mx-auto max-w-2xl overflow-hidden rounded-xl border-2 border-ink bg-card shadow-hard text-card-foreground md:mx-0">
         <form onSubmit={submit} className="border-b border-border p-4">
           <label htmlFor="feed-draft" className="sr-only">
             Write a post
@@ -115,7 +115,7 @@ export function Feed() {
             <button
               type="submit"
               disabled={!text}
-              className="inline-flex min-h-10 items-center rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-10 items-center rounded-full bg-primary px-5 text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
             >
               Post
             </button>

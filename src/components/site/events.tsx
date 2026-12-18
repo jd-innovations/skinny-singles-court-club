@@ -12,13 +12,13 @@ export function Events() {
         {EVENTS.map((event) => (
           <li
             key={event.id}
-            className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-3 rounded-lg border border-border bg-card p-4 text-card-foreground sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center"
+            className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-3 rounded-xl border-2 border-ink bg-card shadow-hard p-4 text-card-foreground sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center"
           >
-            <div className="flex w-16 flex-col self-start items-center justify-center rounded-md bg-hero py-2 text-hero-foreground">
-              <span className="text-xs font-bold uppercase tracking-widest text-ball">
+            <div className="flex w-[4.75rem] flex-col self-start items-center justify-center rounded-lg bg-hero py-2 text-hero-foreground">
+              <span className="text-xs font-bold uppercase tracking-widest text-brand">
                 {event.month}
               </span>
-              <span className="font-display text-2xl font-extrabold leading-none">
+              <span className="whitespace-nowrap font-display text-xl font-black leading-tight">
                 {event.days}
               </span>
               <span className="text-[0.6875rem] text-hero-muted">{event.year}</span>
@@ -39,7 +39,7 @@ export function Events() {
                   {event.status}
                 </span>
               </div>
-              <h3 className="mt-1 text-2xl font-extrabold">{event.name}</h3>
+              <h3 className="mt-1.5 text-xl font-black leading-tight">{event.name}</h3>
               <p className="mt-0.5 flex items-start gap-1 text-sm text-muted-foreground">
                 <MapPin className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
                 <span className="min-w-0">
@@ -52,7 +52,7 @@ export function Events() {
               target="_blank"
               rel="noreferrer"
               aria-label={`Register for ${event.name} on Pickleballapp.app`}
-              className="col-span-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-ball px-5 text-sm font-bold text-ball-foreground transition-opacity hover:opacity-90 sm:col-span-1"
+              className="col-span-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-2 border-ink bg-brand px-5 text-sm font-bold text-brand-foreground transition-opacity hover:opacity-90 sm:col-span-1"
             >
               Register
               <ExternalLink className="size-4" aria-hidden="true" />

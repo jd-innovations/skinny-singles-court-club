@@ -26,7 +26,7 @@ export function Segmented<T extends string>({
       role="radiogroup"
       aria-label={label}
       className={cn(
-        "flex gap-1 rounded-lg bg-muted p-1",
+        "flex gap-1 rounded-2xl border-2 border-ink bg-card p-1",
         scroll && "no-scrollbar overflow-x-auto",
         className,
       )}
@@ -41,12 +41,12 @@ export function Segmented<T extends string>({
             aria-checked={selected}
             onClick={() => onChange(option.value)}
             className={cn(
-              "flex min-h-10 items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
+              "flex min-h-10 items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
               scroll ? "shrink-0 whitespace-nowrap" : "min-w-0 flex-1 flex-col text-center sm:flex-row",
               selected
                 ? scroll
                   ? "bg-primary text-primary-foreground"
-                  : "bg-background text-foreground shadow-sm"
+                  : "bg-foreground text-background"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >

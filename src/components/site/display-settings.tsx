@@ -24,7 +24,7 @@ export function DisplaySettings() {
     <Popover>
       <PopoverTrigger
         aria-label="Display settings"
-        className="inline-flex size-10 shrink-0 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:bg-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+        className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-ink text-foreground transition-colors hover:bg-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
       >
         <Settings2 className="size-5" aria-hidden="true" />
       </PopoverTrigger>

@@ -25,7 +25,7 @@ function FinalistRow({ player, won }: { player: Finalist; won: boolean }) {
             key={i}
             className={cn(
               "flex h-7 w-7 items-center justify-center rounded-sm text-sm font-bold tabular-nums",
-              won ? "bg-ball text-ball-foreground" : "bg-muted text-muted-foreground",
+              won ? "bg-brand text-brand-foreground" : "bg-muted text-muted-foreground",
             )}
           >
             {score}
@@ -61,11 +61,11 @@ export function Results() {
         {RESULTS.map((tournament) => (
           <article
             key={tournament.id}
-            className="overflow-hidden rounded-lg border border-border bg-card text-card-foreground"
+            className="overflow-hidden rounded-xl border-2 border-ink bg-card shadow-hard text-card-foreground"
           >
-            <header className="border-b border-border bg-muted/50 px-4 py-3">
+            <header className="border-b-2 border-ink bg-secondary px-4 py-3">
               <div className="flex items-start justify-between gap-2">
-                <h3 className="min-w-0 text-2xl font-extrabold">{tournament.name}</h3>
+                <h3 className="min-w-0 text-xl font-black leading-tight">{tournament.name}</h3>
                 <LevelBadge level={tournament.level} />
               </div>
               <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">

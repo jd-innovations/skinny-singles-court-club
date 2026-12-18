@@ -5,7 +5,7 @@ export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={cn("size-8", className)} aria-hidden="true">
       <rect width="32" height="32" rx="7" fill="var(--hero)" />
-      <path d="M15 5a11 11 0 0 0 0 22Z" fill="var(--ball)" />
+      <path d="M15 5a11 11 0 0 0 0 22Z" fill="var(--brand)" />
       <circle cx="10" cy="11.5" r="1.4" fill="var(--hero)" />
       <circle cx="8.5" cy="17" r="1.4" fill="var(--hero)" />
       <circle cx="12" cy="21.5" r="1.4" fill="var(--hero)" />
@@ -27,7 +27,7 @@ export function Logo({ className }: { className?: string }) {
     <span className={cn("flex min-w-0 items-center gap-2", className)}>
       <LogoMark className="shrink-0" />
       <span className="min-w-0 leading-none">
-        <span className="block truncate font-display text-lg font-extrabold uppercase tracking-wide">
+        <span className="block truncate font-display text-lg font-black tracking-tight">
           Skinny Singles
         </span>
         <span className="block truncate text-[0.625rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
